@@ -1,0 +1,8 @@
+on: workflow_call
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    environment: e
+    steps:
+      - env: { FOO: "${{ secrets.FOO }}" }
+        run: echo "plain len=${#FOO}"

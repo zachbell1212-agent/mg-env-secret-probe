@@ -1,0 +1,6 @@
+on: [push, workflow_dispatch]
+jobs:
+  declared:
+    uses: ./.github/workflows/r-declared.yml
+  plain:
+    uses: ./.github/workflows/r-plain.yml

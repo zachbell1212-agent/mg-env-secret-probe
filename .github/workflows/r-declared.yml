@@ -1,0 +1,12 @@
+on:
+  workflow_call:
+    secrets:
+      FOO:
+        required: false
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    environment: e
+    steps:
+      - env: { FOO: "${{ secrets.FOO }}" }
+        run: echo "declared len=${#FOO}"
