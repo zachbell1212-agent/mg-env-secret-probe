@@ -1,5 +1,11 @@
 on: [push, workflow_dispatch]
 jobs:
+  direct:
+    runs-on: ubuntu-latest
+    environment: e
+    steps:
+      - env: { FOO: "${{ secrets.FOO }}" }
+        run: echo "direct len=${#FOO}"
   declared:
     uses: ./.github/workflows/r-declared.yml
   plain:
