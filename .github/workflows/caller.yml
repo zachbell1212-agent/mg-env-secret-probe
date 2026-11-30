@@ -1,12 +1,8 @@
 on: [push, workflow_dispatch]
 jobs:
-  direct:
-    runs-on: ubuntu-latest
-    environment: e
-    steps:
-      - env: { FOO: "${{ secrets.FOO }}" }
-        run: echo "direct len=${#FOO}"
-  declared:
+  declared_inherit:
     uses: ./.github/workflows/r-declared.yml
-  plain:
+    secrets: inherit
+  plain_inherit:
     uses: ./.github/workflows/r-plain.yml
+    secrets: inherit
